@@ -7,6 +7,31 @@
   <meta name="theme-color" content="#f6f6ef">
   <title>Adam Koch | Medical Writing Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Place the caption over the video and set the two word colors here. -->
+  <style>
+    .hero-photo { position: relative; }
+    .hero-photo video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .hero-video-caption {
+      position: absolute;
+      inset-block-start: 0.75rem;
+      inset-inline: 0.75rem;
+      width: fit-content;
+      max-width: calc(100% - 1.5rem);
+      margin-inline: auto;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.3rem;
+      background: rgb(10 20 21 / 86%);
+      color: #fff;
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      text-wrap: balance;
+      pointer-events: none;
+    }
+    .hero-video-caption .translation-word { color: #50eaff; }
+    .hero-video-caption .mrna-word { color: #ff72e3; }
+  </style>
   <script src="work.js" defer></script>
   <script src="samples/data.js" defer></script>
   <script src="portfolio.js" defer></script>
@@ -35,9 +60,12 @@
         <a class="button" href="#work">Explore my work</a>
       </div>
       <figure class="hero-photo">
-        <video src="assets/microscope.mp4" controls playsinline preload="metadata"
-               aria-label="Microscope video"
-               style="display:block;width:100%;height:100%;object-fit:contain"></video>
+        <!-- Muted autoplay starts the movie, loop repeats it, and controls let visitors pause. -->
+        <video src="assets/microscope.mp4" autoplay muted loop playsinline controls
+               aria-label="Microscope video"></video>
+        <figcaption class="hero-video-caption">
+          Studying <span class="translation-word">translation</span> one <span class="mrna-word">mRNA</span> at a time.
+        </figcaption>
       </figure>
     </section>
 
